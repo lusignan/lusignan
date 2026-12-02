@@ -15,21 +15,17 @@ I build deterministic control planes, coding-agent harnesses, semantic data laye
 
 Five modular, zero-dependency packages (`30K+` `src/` LOC, `242` unit tests, `mypy --strict`) governing distinct failure modes of unattended multi-agent software engineering across **Claude Code**, **Google Antigravity**, and custom Python harnesses:
 
-```mermaid
-flowchart LR
-    A["1. Compute & Preflight\nexecution-governor\nCPU/RAM Leases · SHA-256 Gate"] --> B["2. Role Routing\nmodel-router\n8-Stage Alloy · 429 Failover"]
-    B --> C["3. Epistemic Grounding\nepistemic-hooks\nNumeric Provenance · Prereg"]
-    C --> D["4. Clean-Room Trial Merge\nast-merge-gate\nAST Test Index · Worktree Gate"]
-    D --> E["5. State Archival\ngit-ledger-rotate\nmerge=union Anchor · SHA-256"]
-```
+<p align="left">
+  <img alt="Composable Agentic Control-Plane Pipeline" src="assets/pipeline.svg" width="100%">
+</p>
 
-| Repository | Control Plane | Key Production Primitives | Warm Latency & Tests |
-|---|---|---|---|
-| [**`model-router`**](https://github.com/lusignan/model-router) | Subagent Routing & Clean-Room Audit | 8-stage code-span/negation-safe router, bidirectional `Builder != Auditor` (`[cross-audit]`), AST `--audit-packet` generator, read-only `--replay` JSONL analyzer, dual-window `429` state machine & parent edit-budget caps | `0.028 ms` p50 · `94` tests |
-| [**`execution-governor`**](https://github.com/lusignan/execution-governor) | Host Compute, Preflight & Clock | Cross-repo `fcntl`/`msvcrt` CPU/RAM lease broker with Apple Silicon P-core detection & live RSS `SIGTERM -> SIGKILL` watchdog, SHA-256 dirty-tree preflight gate, immutable Dual-ETA slip clock & shell-hang firewall | `0.240 ms` p50 · `35` tests |
-| [**`epistemic-hooks`**](https://github.com/lusignan/epistemic-hooks) | Provenance, Grounding & Prereg | `PreToolUse` transcript decimal provenance verification, clock/citation sanity gates, `Stop` query-first absence & attribution guards, and a 12-check `check-report` Git commit-ancestry preregistration auditor | `0.228 ms` p50 · `61` tests |
-| [**`ast-merge-gate`**](https://github.com/lusignan/ast-merge-gate) | AST Test Selection & Trial Merge | Comment- and docstring-invariant AST symbol differ, 1-hop AST reverse test index (capturing `mock.patch` & `monkeypatch` targets), detached `git worktree` trial-merge runner with `NEW SKIP` detection & atomic `PreToolUse` receipts | `< 25 ms` selector p50 · `30` tests |
-| [**`git-ledger-rotate`**](https://github.com/lusignan/git-ledger-rotate) | Multi-Branch Ledger Integrity | Lossless archival rotation for `merge=union` Markdown ledgers enforcing the Retained Anchor Invariant across `<merge-base(HEAD, B)>`, atomic 3-file swap & SHA-256 `ledger_frozen.toml` immutability guards | `< 15 ms` verify p50 · `22` tests |
+| Package | Control Plane & Key Production Primitives | Latency & Tests |
+|---|---|---:|
+| [**<code>model&#8209;router</code>**](https://github.com/lusignan/model-router) | **Subagent Routing & Clean-Room Audit:** 8-stage code-span/negation-safe router, bidirectional `Builder != Auditor` (`[cross-audit]`), AST `--audit-packet` generator, read-only `--replay` JSONL analyzer, dual-window `429` state machine & parent edit-budget caps | <code>0.028&nbsp;ms</code>&nbsp;p50<br><code>94</code>&nbsp;tests |
+| [**<code>execution&#8209;governor</code>**](https://github.com/lusignan/execution-governor) | **Host Compute, Preflight & Clock:** Cross-repo `fcntl`/`msvcrt` CPU/RAM lease broker with Apple Silicon P-core detection & live RSS `SIGTERM -> SIGKILL` watchdog, SHA-256 dirty-tree preflight gate, immutable Dual-ETA slip clock & shell-hang firewall | <code>0.240&nbsp;ms</code>&nbsp;p50<br><code>35</code>&nbsp;tests |
+| [**<code>epistemic&#8209;hooks</code>**](https://github.com/lusignan/epistemic-hooks) | **Provenance, Grounding & Prereg:** `PreToolUse` transcript decimal provenance verification, clock/citation sanity gates, `Stop` query-first absence & attribution guards, and a 12-check `check-report` Git commit-ancestry preregistration auditor | <code>0.228&nbsp;ms</code>&nbsp;p50<br><code>61</code>&nbsp;tests |
+| [**<code>ast&#8209;merge&#8209;gate</code>**](https://github.com/lusignan/ast-merge-gate) | **AST Test Selection & Trial Merge:** Comment- and docstring-invariant AST symbol differ, 1-hop AST reverse test index (capturing `mock.patch` & `monkeypatch` targets), detached `git worktree` trial-merge runner with `NEW SKIP` detection & atomic `PreToolUse` receipts | <code>&lt;25&nbsp;ms</code>&nbsp;p50<br><code>30</code>&nbsp;tests |
+| [**<code>git&#8209;ledger&#8209;rotate</code>**](https://github.com/lusignan/git-ledger-rotate) | **Multi-Branch Ledger Integrity:** Lossless archival rotation for `merge=union` Markdown ledgers enforcing the Retained Anchor Invariant across `<merge-base(HEAD, B)>`, atomic 3-file swap & SHA-256 `ledger_frozen.toml` immutability guards | <code>&lt;15&nbsp;ms</code>&nbsp;p50<br><code>22</code>&nbsp;tests |
 
 ---
 
