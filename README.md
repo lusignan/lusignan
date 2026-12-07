@@ -19,7 +19,7 @@ My code enforces those boundaries deterministically at tool-lifecycle, AST, Git,
 
 ---
 
-### 1. Composable Agentic Control-Plane Suite (`Python 3.9+ stdlib` · `38K+ src/ LOC` · `309 tests` · `0 LLM tokens`)
+### 1. Composable Agentic Control-Plane Suite (`Python 3.9+ stdlib` · `38K+ src/ LOC` · `317 tests` · `0 LLM tokens`)
 
 #### Dispatch Physics & Runtime Constraints
 1. **Single-Interpreter Dispatch (`691x` Faster Than Subprocess Hooks):** Firing a standalone Python subprocess (`python3 hook.py`) on every `PreToolUse` and `PostToolUse` call adds **`328.933 ms` p50** (`350.785 ms` p99 across 20 cold runs) in startup and imports, adding over a minute of dead latency across a 200-tool session. Routing all five packages through one persistent dispatcher (`suite_dispatch.py`) cuts warm routing overhead to **`0.476 ms` p50** (`1.406 ms` p99 across 2,000 runs) with zero network calls and zero LLM tokens.
@@ -31,11 +31,11 @@ My code enforces those boundaries deterministically at tool-lifecycle, AST, Git,
 
 | Package | Boundary Governed & Key Primitives | Warm Latency & Suite |
 | :--- | :--- | :--- |
-| [**`eutectic`**](https://github.com/lusignan/eutectic) | Asymmetric multi-model role routing (`Architect` / `Builder` / `Fast Verifier`), prompt prefix-cache preservation (step-down hysteresis), progressive context-horizon caps, capability-based least-privilege sandboxes, JSONL transcript replay & clean-room AST audit slicing | `0.476 ms` p50 (`1.406 ms` p99) · `136` tests |
+| [**`eutectic`**](https://github.com/lusignan/eutectic) | Asymmetric multi-model role routing (`Architect` / `Builder` / `Fast Verifier`), prompt prefix-cache preservation (step-down hysteresis), progressive context-horizon caps, capability-based least-privilege sandboxes, JSONL transcript replay & clean-room AST audit slicing | `0.476 ms` p50 (`1.406 ms` p99) · `140` tests |
 | [**`ast-merge-gate`**](https://github.com/lusignan/ast-merge-gate) | Docstring-invariant AST symbol-graph diffing, mock-aware 1-hop affected-target test selection, static anti-Goodhart test-integrity gating, LOC budgets & detached `git worktree` trial merges | `<25 ms` gate (`4.05 ms` warm p50) · `36` tests |
-| [**`epistemic-hooks`**](https://github.com/lusignan/epistemic-hooks) | `PreToolUse` holdout-vault locks, `git reset`-proof monotonic trial ledgers with anti-noise deflated `z`-hurdles, session numeric/citation provenance verification & 15-check Git ancestry eval auditing | `0.228 ms` p50 (`0.313 ms` p99) · `72` tests |
-| [**`execution-governor`**](https://github.com/lusignan/execution-governor) | Cross-repo `fcntl`/`msvcrt` CPU & RAM lease broker, Apple Silicon P-core detection, live RSS `SIGTERM -> SIGKILL` watchdog, worktree port isolation & SHA-256 preflight gates | `0.240 ms` p50 (`0.907 ms` p99) · `41` tests |
-| [**`git-ledger-rotate`**](https://github.com/lusignan/git-ledger-rotate) | Lossless archival rotation for `merge=union` append-only Markdown ledgers preserving `<merge-base(HEAD, B)>` anchors across active worktrees/branches & SHA-256 shard seals | `<15 ms` gate (`3.04 ms` hook p50) · `24` tests |
+| [**`epistemic-hooks`**](https://github.com/lusignan/epistemic-hooks) | `PreToolUse` holdout-vault locks, `git reset`-proof monotonic trial ledgers with anti-noise deflated `z`-hurdles, session numeric/citation provenance verification & 15-check Git ancestry eval auditing | `0.228 ms` p50 (`0.313 ms` p99) · `74` tests |
+| [**`execution-governor`**](https://github.com/lusignan/execution-governor) | Cross-repo `fcntl`/`msvcrt` CPU & RAM lease broker, Apple Silicon P-core detection, live RSS `SIGTERM -> SIGKILL` watchdog, worktree port isolation & SHA-256 preflight gates | `0.240 ms` p50 (`0.907 ms` p99) · `42` tests |
+| [**`git-ledger-rotate`**](https://github.com/lusignan/git-ledger-rotate) | Lossless archival rotation for `merge=union` append-only Markdown ledgers preserving `<merge-base(HEAD, B)>` anchors across active worktrees/branches & SHA-256 shard seals | `<15 ms` gate (`3.04 ms` hook p50) · `25` tests |
 
 ---
 
