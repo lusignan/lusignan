@@ -1,14 +1,6 @@
 ### Zac de Lusignan
 
-I build deterministic control planes, coding-agent harnesses, semantic platforms, and decision software.
-
-Unattended coding agents and enterprise AI systems tend to fail at four systems boundaries:
-* **Cache Thrash & Context Bloat:** Stateless per-turn routers switch model families mid-task and invalidate prompt prefix caches, while bloated parent threads re-read unchanged files, poll hung shells, or run inline edits with cluttered planning history attached.
-* **Self-Grading & Goodhart Gaming:** When one model writes code, edits tests, and grades its own diff inside one context window, builds routinely go green via widened `atol`/`rtol` tolerances, `sys.exit(0)` calls, tautological `__eq__` overrides, or silent test skips.
-* **Host Contention & Holdout Leakage:** Concurrent agent worktrees fight over physical cores and host RAM, collide on ports, dirty baseline trees, read validation splits, or run uncounted trials until noise clears a fixed threshold.
-* **Semantic & Access Drift:** Internal apps and AI agents return contradictory metrics whenever entity definitions, KPI formulas, and row-level entitlements live scattered across siloed queries.
-
-My code enforces those boundaries deterministically at tool-lifecycle, AST, Git, OS-process, and semantic-model interfaces.
+I am a Technical Lead at Link Logistics (Blackstone), where I own architecture and delivery for the enterprise semantic layer, coding-agent harnesses, and decision software used by 700+ people. In open source, I build zero-dependency Python control planes (`0 LLM tokens`, `0.48 ms` warm routing) that let engineers run parallel, unattended coding agents without burning token budgets, locking up host RAM, or merging fake-green builds. I also created **`APEX`**, an independent 15-year raw Statcast simulation and forecasting engine that beat every industry-leading MLB projection model out of sample.
 
 <p align="left">
   <a href="https://github.com/lusignan?tab=repositories"><img src="https://img.shields.io/badge/suite-5%20stdlib%20control%20planes-9FBBCD?style=flat-square&labelColor=1E292D" alt="5 Stdlib Control Planes"></a>
@@ -19,26 +11,30 @@ My code enforces those boundaries deterministically at tool-lifecycle, AST, Git,
 
 ---
 
-### 1. Composable Agentic Control-Plane Suite (`Python 3.9+ stdlib` · `38K+ src/ LOC` · `317 tests` · `0 LLM tokens`)
+### 1. Open-Source Agent Control Suite (`Python 3.9+ stdlib` · `38K+ src/ LOC` · `317 tests` · `0 LLM tokens`)
 
-#### Dispatch Physics & Runtime Constraints
-1. **Single-Interpreter Dispatch (`691x` Faster Than Subprocess Hooks):** Firing a standalone Python subprocess (`python3 hook.py`) on every `PreToolUse` and `PostToolUse` call adds **`328.933 ms` p50** (`350.785 ms` p99 across 20 cold runs) in startup and imports, adding over a minute of dead latency across a 200-tool session. Routing all five packages through one persistent dispatcher (`suite_dispatch.py`) cuts warm routing overhead to **`0.476 ms` p50** (`1.406 ms` p99 across 2,000 runs) with zero network calls and zero LLM tokens.
-2. **Zero-Dependency Trust Base (`mypy --strict`):** Lifecycle hooks execute inside privileged developer shells and CI runners. Building strictly against the Python 3.9+ standard library (`ast`, `fcntl`/`msvcrt`, `hashlib`, `sqlite3`, `subprocess`, `typing`) eliminates third-party dependency drift and supply-chain exposure. The exact same codebase runs across **Google Antigravity**, **Gemini CLI**, **Claude Code**, macOS/Linux/Windows hosts, containerized CI/CD (`Azure DevOps`, `GitHub Actions`, `Docker`), and alongside `MCP` tool servers.
+Unattended coding agents move fast in demos, yet in production repositories they burn token budgets thrashing prompt caches, stall out running full test suites, OOM-lock local machines when run in parallel, or fake green builds by weakening test assertions. I built these five packages to enforce hard cost, host-resource, and merge-quality guarantees in deterministic code:
+
+#### Benchmarks & Runtime Guarantees
+* **691x Faster Single-Interpreter Dispatch (`0 LLM tokens`):** Spawning a standalone Python subprocess (`python3 hook.py`) on every `PreToolUse` and `PostToolUse` call adds **`328.933 ms` p50** (`350.785 ms` p99 across 20 cold runs) in startup overhead, adding over a minute of dead latency across a 200-step session. Routing all five packages through one persistent dispatcher (`suite_dispatch.py`) cuts warm overhead to **`0.476 ms` p50** (`1.406 ms` p99 across 2,000 runs) with zero network calls and zero token burn.
+* **Zero-Dependency Standard-Library Runtime (`mypy --strict`):** Hooks run inside privileged developer shells and CI runners. Using strictly the Python 3.9+ standard library (`ast`, `fcntl`/`msvcrt`, `hashlib`, `sqlite3`, `subprocess`, `typing`) avoids third-party supply-chain exposure and runs identically across **Claude Code**, **Google Antigravity**, **Gemini CLI**, macOS/Linux/Windows hosts, containerized CI/CD (`Azure DevOps`, `GitHub Actions`, `Docker`), and alongside `MCP` tool servers.
 
 <p align="left">
   <img alt="Composable Agentic Control-Plane Pipeline" src="assets/pipeline.svg" width="100%">
 </p>
 
-| Package | Boundary Governed & Key Primitives | Warm Latency & Suite |
+| Package | Engineering Payoff & Core Capabilities | Verified Overhead & Tests |
 | :--- | :--- | :--- |
-| [**`eutectic`**](https://github.com/lusignan/eutectic) | Asymmetric multi-model role routing (`Architect` / `Builder` / `Fast Verifier`), prompt prefix-cache preservation (step-down hysteresis), progressive context-horizon caps, capability-based least-privilege sandboxes, JSONL transcript replay & clean-room AST audit slicing | `0.476 ms` p50 (`1.406 ms` p99) · `140` tests |
-| [**`ast-merge-gate`**](https://github.com/lusignan/ast-merge-gate) | Docstring-invariant AST symbol-graph diffing, mock-aware 1-hop affected-target test selection, static anti-Goodhart test-integrity gating, LOC budgets & detached `git worktree` trial merges | `<25 ms` gate (`4.05 ms` warm p50) · `36` tests |
-| [**`epistemic-hooks`**](https://github.com/lusignan/epistemic-hooks) | `PreToolUse` holdout-vault locks, `git reset`-proof monotonic trial ledgers with anti-noise deflated `z`-hurdles, session numeric/citation provenance verification & 15-check Git ancestry eval auditing | `0.228 ms` p50 (`0.313 ms` p99) · `74` tests |
-| [**`execution-governor`**](https://github.com/lusignan/execution-governor) | Cross-repo `fcntl`/`msvcrt` CPU & RAM lease broker, Apple Silicon P-core detection, live RSS `SIGTERM -> SIGKILL` watchdog, worktree port isolation & SHA-256 preflight gates | `0.240 ms` p50 (`0.907 ms` p99) · `42` tests |
-| [**`git-ledger-rotate`**](https://github.com/lusignan/git-ledger-rotate) | Lossless archival rotation for `merge=union` append-only Markdown ledgers preserving `<merge-base(HEAD, B)>` anchors across active worktrees/branches & SHA-256 shard seals | `<15 ms` gate (`3.04 ms` hook p50) · `25` tests |
+| [**`eutectic`**](https://github.com/lusignan/eutectic) | **Cut model spend & self-grading bias:** Configurable multi-model routing (`Architect` / `Builder` / `Fast Verifier`) that keeps prompt caches warm, caps context size, enforces read/test sandboxes, replays JSONL sessions & separates the model writing code from the model reviewing the diff | `0.476 ms` p50 (`1.406 ms` p99) · `140` tests |
+| [**`ast-merge-gate`**](https://github.com/lusignan/ast-merge-gate) | **Speed up inner-loop tests & block cheated diffs:** Docstring-invariant AST symbol diffing, mock-aware reverse test selection (runs only impacted tests), blocks agents from weakening test assertions to pass builds & runs trial merges in isolated `git worktree` checkouts | `<25 ms` gate (`4.05 ms` warm p50) · `36` tests |
+| [**`epistemic-hooks`**](https://github.com/lusignan/epistemic-hooks) | **Stop holdout leakage & fabricated metrics:** `PreToolUse` holdout-directory locks, `git reset`-proof trial ledgers that raise pass thresholds across repeated runs, stdout numeric/citation checks & 15-check Git eval ancestry auditing | `0.228 ms` p50 (`0.313 ms` p99) · `74` tests |
+| [**`execution-governor`**](https://github.com/lusignan/execution-governor) | **Run parallel agents without host OOM lockups:** Cross-repo `fcntl`/`msvcrt` CPU & RAM lease broker, Apple Silicon P-core detection, live RSS `SIGTERM -> SIGKILL` memory watchdog, per-worktree port isolation & SHA-256 dirty-tree preflight gates | `0.240 ms` p50 (`0.907 ms` p99) · `42` tests |
+| [**`git-ledger-rotate`**](https://github.com/lusignan/git-ledger-rotate) | **Bound shared state files without breaking branches:** Lossless archival rotation for `merge=union` append-only Markdown ledgers preserving `<merge-base(HEAD, B)>` anchors across active worktrees and unmerged branches with SHA-256 shard seals | `<15 ms` gate (`3.04 ms` hook p50) · `25` tests |
 
 ---
 
+
+---
 #### Subsystem Mechanics
 
 * **`eutectic` (Asymmetric Multi-Model Role Routing, Prefix-Cache Preservation & Clean-Room Audits):**
