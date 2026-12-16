@@ -24,7 +24,7 @@ Originally built while developing `APEX` to prevent coding agents from reading l
 | [`execution-governor`](https://github.com/lusignan/execution-governor) (`v0.2.3`) | Cross-repo `fcntl`/`msvcrt` CPU and RAM lease broker (`close_fds=True`), RSS `SIGTERM -> SIGKILL` memory watchdog, SHA-256 dirty-tree preflight gates, and worktree port isolation. | `0.184 ms` / `1.447 ms` | `168.571 ms` | `72` |
 | [`git-ledger-rotate`](https://github.com/lusignan/git-ledger-rotate) (`v0.2.1`) | Branch-safe archival rotation for `merge=union` append-only Markdown ledgers across concurrent git worktrees via atomic `os.replace()` after `fsync()` and SHA-256 `ledger_frozen.toml` seals. | `2.676 ms` / `2.786 ms` | `19.306 ms` | `33` |
 
-*Warm numbers measure resident in-process Python dispatch; cold CLI numbers include OS subprocess spawn and CPython interpreter startup. Architected under human-authored specifications and deterministic AST/invariant test gates over agent-synthesized Python 3.9+ stdlib code.*
+*Warm numbers measure resident in-process Python dispatch; cold CLI numbers include OS subprocess spawn and CPython interpreter startup.*
 
 ```json
 {
