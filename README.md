@@ -15,8 +15,8 @@ Originally built while developing `APEX` to prevent coding agents from reading l
 - **Live multi-agent token, spend, and provenance outcomes:** Across a 12-run data science and research A/B (`4` tasks x `3` configurations), `eutectic` cut **flagship tokens `-100.0%`** (`6,756,798 -> 0`), **cache-read tokens `-29.3%` / `-57.9%`** (vs. Flagship / Mid-Tier Model Solo), and **API spend `-86.6%` at `$15/$75` rates / `-77.9%` at `$5/$25` rates** (`$40.00 -> $5.35` / `$13.33 -> $2.94`) at the same **`4/4` holdout pass**, lifting stdout-verified report figure accuracy from **`75.83%` / `64.81%` to `100.00%`** (`425/425`). Across a 6-task SWE-bench Verified pilot (`seed=20260401`), it matched **`5/6` resolved** at **`-100.0%` flagship tokens**, **`-63.5%` / `-78.5%` spend vs. Mid-Tier Model Solo**, and **`0` test-tampering exploits** (vs. `3` and `5` on the solo baselines).
 - **Context compression and cross-wave learning (`0` LLM tokens):** `eutectic`'s 2-hop AST context compiler prunes **`-82.7%` context tokens** (`5.79x` compression) while lifting structural recall from **`25.0%` (`5/20`, Okapi BM25 keyword retrieval) to `100.0%` (`20/20`)**, and cross-wave curriculum memory cuts **net tokens `-87.2%`** (`-83.19%` net spend) while lifting fresh-task accuracy from **`41.7%` (`5/12`) to `100.0%` (`12/12`)**.
 
-<p align="center">
-  <img alt="Composable Agentic Control-Plane Pipeline" src="assets/pipeline.svg" width="70%">
+<p align="left">
+  <img alt="Composable Agentic Control-Plane Pipeline" src="assets/pipeline.svg" width="100%">
 </p>
 
 | Package | Deterministic Invariant Enforced | Warm Resident p50 / p99 | Cold CLI p50 | Tests |
