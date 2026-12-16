@@ -12,6 +12,10 @@ I build governed semantic platforms, deterministic coding-agent and evaluation h
 
 Originally built while developing `APEX` to prevent coding agents from reading locked holdouts, fabricating metrics, or weakening test assertions, these five packages enforce inline workflow gates for **Claude Code** and **Google Antigravity (`agy`)** in 0.184 to 2.676 ms warm resident Python p50 (`Python 3.14.3`, `Darwin arm64`):
 
+<p align="left">
+  <img alt="Composable Agentic Control-Plane Pipeline" src="assets/pipeline.svg" width="100%">
+</p>
+
 | Package | Deterministic Invariant Enforced | Warm Resident p50 / p99 | Cold CLI p50 | Tests |
 | --- | --- | --- | --- | ---: |
 | [`ast-merge-gate`](https://github.com/lusignan/ast-merge-gate) (`v0.2.1`) | Docstring-invariant Python `ast` diffing over a 1-hop mock-aware reverse symbol index (`46.3%` fewer real-Git test runs across 37 commits); blocks test-AST tampering in detached `git worktree` merges. | `1.635 ms` / `1.947 ms` | `33.683 ms` | `57` |
