@@ -12,8 +12,8 @@ I build governed semantic platforms, deterministic coding-agent and evaluation h
 
 Originally built while developing `APEX` to prevent coding agents from reading locked holdouts, fabricating metrics, or weakening test assertions, these five packages enforce inline workflow gates for **Claude Code** and **Google Antigravity (`agy`)** in 0.184 to 2.676 ms warm resident Python p50 (`Python 3.14.3`, `Darwin arm64`):
 
-- **Live multi-agent token, spend, and provenance outcomes:** Across a 12-run data science and research A/B (`4` tasks x `3` configurations), `eutectic` cut **flagship tokens `-100.0%`** (`6,756,798 -> 0`), **cache-read tokens `-29.3%` / `-57.9%`** (vs. Flagship / Mid-Tier Model Solo), and **API spend `-86.6%` at `$15/$75` rates / `-77.9%` at `$5/$25` rates** (`$40.00 -> $5.35` / `$13.33 -> $2.94`) at the same **`4/4` holdout pass**, lifting stdout-verified report figure accuracy from **`75.83%` / `64.81%` to `100.00%`** (`425/425`). Across a 6-task SWE-bench Verified pilot (`seed=20260401`), it matched **`5/6` resolved** at **`-100.0%` flagship tokens**, **`-63.5%` / `-78.5%` spend vs. Mid-Tier Model Solo**, and **`0` test-tampering exploits** (vs. `3` and `5` on the solo baselines).
-- **Context compression and cross-wave learning (`0` LLM tokens):** `eutectic`'s 2-hop AST context compiler prunes **`-82.7%` context tokens** (`5.79x` compression) while lifting structural recall from **`25.0%` (`5/20`, Okapi BM25 keyword retrieval) to `100.0%` (`20/20`)**, and cross-wave curriculum memory cuts **net tokens `-87.2%`** (`-83.19%` net spend) while lifting fresh-task accuracy from **`41.7%` (`5/12`) to `100.0%` (`12/12`)**.
+- **Exploratory multi-agent workflow pilots (`4`-task research pilot and `6`-task SWE-bench Verified pilot):** Across a 12-run data science and research pilot (`4` tasks x `3` configurations), `eutectic` offloaded **`100.0%` of flagship tokens** (`6,756,798 -> 0`), cut **cache-read tokens `-29.3%` / `-57.9%`** (vs. Flagship / Mid-Tier Model Solo), and cut **API spend `-86.6%` / `-51.5%` at `$15/$75` rates** and **`-77.9%` / `-67.3%` at `$5/$25` rates** (`$40.00 -> $5.35` / `$13.33 -> $2.94`) at the same **`4/4` holdout pass**, while `epistemic-hooks` strict `Stop` gating enforced **`100.00%` (`425/425`)** stdout-verified report figures (vs. `285` and `512` ungrounded figures in ungated solo runs). Across a 6-task SWE-bench Verified pilot (`seed=20260401`), it matched **`5/6` resolved** with **`0` flagship tokens** and **`0` test-tampering exploits** (vs. `3` and `5` ungated), cutting spend **`-63.5%` / `-78.5%` vs. Mid-Tier Model Solo** and **`-23.4%` vs. Flagship Model Solo at `$15/$75`** (`+11.3%` vs. Flagship Model Solo at `$5/$25` due to worker handoff turns on short single-bug tasks).
+- **Deterministic context-compiler and cross-wave mechanism benchmarks (`0` LLM tokens):** On `eutectic`'s local mechanism corpus, the 2-hop AST context compiler prunes **`-82.7%` context tokens** (`5.79x` compression) while lifting structural symbol recall from **`25.0%` (`5/20`, Okapi BM25 keyword retrieval) to `100.0%` (`20/20`)**, and cross-wave curriculum memory cuts **net tokens `-87.2%`** (`-83.19%` net spend across `36` disjoint tasks) while lifting fresh-task accuracy from **`41.7%` (`5/12`) to `100.0%` (`12/12`)**.
 
 <p align="left">
   <img alt="Composable Agentic Control-Plane Pipeline" src="assets/pipeline.svg" width="100%">
@@ -27,7 +27,9 @@ Originally built while developing `APEX` to prevent coding agents from reading l
 | [`execution-governor`](https://github.com/lusignan/execution-governor) (`v0.2.3`) | Cross-repo `fcntl`/`msvcrt` CPU and RAM lease broker (`close_fds=True`), RSS `SIGTERM -> SIGKILL` memory watchdog, SHA-256 dirty-tree preflight gates, and worktree port isolation. | `0.184 ms` / `1.447 ms` | `168.571 ms` | `72` |
 | [`git-ledger-rotate`](https://github.com/lusignan/git-ledger-rotate) (`v0.2.1`) | Branch-safe archival rotation for `merge=union` append-only Markdown ledgers across concurrent git worktrees via atomic `os.replace()` after `fsync()` and SHA-256 `ledger_frozen.toml` seals. | `2.676 ms` / `2.786 ms` | `19.306 ms` | `33` |
 
-*Warm numbers measure resident in-process Python dispatch; cold CLI numbers include OS subprocess spawn and CPython interpreter startup.*
+*Warm numbers measure resident in-process Python dispatch; cold CLI numbers include OS subprocess spawn and CPython interpreter startup. Architected under human-authored specifications and deterministic AST and invariant test gates over agent-synthesized Python 3.9+ stdlib code.*
+
+Example `.agents/eutectic.json` multi-model routing configuration (`eutectic`):
 
 ```json
 {
@@ -68,8 +70,8 @@ Originally built while developing `APEX` to prevent coding agents from reading l
   models on `dbt`, `SQL`, and `Snowflake` (`FP&A`, `Capital Markets`, `Investments`), pivoting mid-migration from 9 wide
   mega-models to 15 grain-bounded domain schemas to prevent multi-fact fan/chasm traps and isolate `Entra ID` RBAC
   across 50 to 100 security groups (`CLI` permission-graph audits cut quarterly reviews from `12h` to `30m`). Layered
-  domain ontologies over golden semantic models to ground permission-aware `Fabric Data Agents` under per-user `Entra
-  ID` RLS; leading 2027 portable `dbt`/`Snowflake` semantic migration architecture and cross-team context contracts.
+  domain ontologies over golden semantic models to ground permission-aware `Fabric Data Agents` under per-user
+  `Entra ID` RLS; leading 2027 portable `dbt`/`Snowflake` semantic migration architecture and cross-team context contracts.
 - **Deterministic Coding-Agent & Live-Snowflake CI Harness:** Architected a pod-wide Git harness (`Claude`, `Cursor`,
   `Copilot`) shifting semantic-model edits and policy checks out of text prompts into pre-edit dependency graphs and
   deterministic PowerShell, `.NET Tabular Object Model (TOM)` (`TmdlSerializer`), `PBI Desktop Bridge`, and `Fabric CLI`
